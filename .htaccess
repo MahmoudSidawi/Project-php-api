@@ -1,0 +1,2 @@
+RewriteEngine On
+RewriteRule ^api/(.+\.php)$ backend/api/$1 [END]

@@ -1,16 +1,16 @@
 <?php
 header("Content-Type: application/json");
 
-require_once "../database.php";
-require_once "helper.php";
+require_once __DIR__ . "/../database.php";
+require_once __DIR__ . "/helper.php";
 
 define('API_ACCESS', true);
 
 $routes = [
-    'GET' => __DIR__ . '/categories/get.php',
-    'POST' => __DIR__ . '/categories/post.php',
-    'PUT' => __DIR__ . '/categories/put.php',
-    'DELETE' => __DIR__ . '/categories/delete.php',
+    'GET' => __DIR__ . '/products/get.php',
+    'POST' => __DIR__ . '/products/post.php',
+    'PUT' => __DIR__ . '/products/put.php',
+    'DELETE' => __DIR__ . '/products/delete.php',
 ];
 
 $method = $_SERVER['REQUEST_METHOD'];

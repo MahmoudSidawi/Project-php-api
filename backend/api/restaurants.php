@@ -1,8 +1,8 @@
 <?php
 header("Content-Type: application/json");
 
-require_once "../database.php";
-require_once "helper.php";
+require_once __DIR__ . "/../database.php";
+require_once __DIR__ . "/helper.php";
 
 define('API_ACCESS', true);
 
