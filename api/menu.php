@@ -51,6 +51,7 @@ $sql = "SELECT c.id AS category_id, c.name AS category_name,
         LEFT JOIN products p ON p.category_id = c.id
         WHERE c.restaurant_id = :restaurant_id
         ORDER BY c.id, p.id";
+        
 $stmt = $pdo->prepare($sql);
 $stmt->execute([':restaurant_id' => $restaurant['id']]);
 

@@ -4,9 +4,25 @@ if (!defined('API_ACCESS')) {
     exit;
 }
 
+$limit = 10;
+$pageInput = $_GET['page'] ?? '1';
+$pageInput = is_string($pageInput) ? ltrim($pageInput, '0') : '';
+$page = (int) $pageInput;
+
+if ($page < 1 || (string) $page !== $pageInput) {
+    returnJson([
+        "type" => "failed",
+        "status" => false,
+        "message" => "Page must be a positive integer",
+        "data" => [],
+    ], 400);
+}
+
+// Search categories by name.
 if (isset($_GET['name'])) {
 
     $name = $_GET['name'];
+
     if (!is_string($name)) {
         returnJson([
             "type" => "failed",
@@ -25,22 +41,43 @@ if (isset($_GET['name'])) {
             "data" => [],
         ], 400);
     }
-    $sql = "SELECT id, restaurant_id, name FROM categories WHERE name LIKE :name";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
-        ':name' => $name . '%',
-    ]);
 
+    $searchName = $name . '%';
+    $stmt = $pdo->prepare('SELECT COUNT(*) FROM categories WHERE name LIKE :name');
+    $stmt->execute([':name' => $searchName]);
+    $total = (int) $stmt->fetchColumn();
+    $pagination = [
+        "page" => $page,
+        "limit" => $limit,
+        "total" => $total,
+    ];
 
-    $categories = $stmt->fetchAll();
-
-    if ($categories === []) {
+    if ($total === 0) {
         returnJson([
             "type" => "failed",
             "status" => false,
             "message" => "No matching categories found",
             "data" => [],
+            "pagination" => $pagination,
         ], 404);
+    }
+
+    $categories = [];
+    if ($page <= (int) ceil($total / $limit)) {
+        $offset = ($page - 1) * $limit;
+        $stmt = $pdo->prepare(
+            'SELECT id, restaurant_id, name
+             FROM categories
+             WHERE name LIKE :name
+             ORDER BY id
+             LIMIT :limit OFFSET :offset'
+        );
+        $stmt->execute([
+            ':name' => $searchName,
+            ':limit' => $limit,
+            ':offset' => $offset,
+        ]);
+        $categories = $stmt->fetchAll();
     }
 
     returnJson([
@@ -48,20 +85,37 @@ if (isset($_GET['name'])) {
         "status" => true,
         "message" => "Matching categories found",
         "data" => $categories,
-    ], 200);
-} else {
-
-
-    $sql = "SELECT id, restaurant_id, name FROM categories";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute();
-
-
-    $categories = $stmt->fetchAll();
-    returnJson([
-        "type" => "success",
-        "status" => true,
-        "message" => "categories fetched successfully",
-        "data" => $categories
+        "pagination" => $pagination,
     ], 200);
 }
+
+// Fetch all categories, one page at a time.
+$stmt = $pdo->query('SELECT COUNT(*) FROM categories');
+$total = (int) $stmt->fetchColumn();
+$categories = [];
+if ($page <= (int) ceil($total / $limit)) {
+    $offset = ($page - 1) * $limit;
+    $stmt = $pdo->prepare(
+        'SELECT id, restaurant_id, name
+         FROM categories
+         ORDER BY id
+         LIMIT :limit OFFSET :offset'
+    );
+    $stmt->execute([
+        ':limit' => $limit,
+        ':offset' => $offset,
+    ]);
+    $categories = $stmt->fetchAll();
+}
+
+returnJson([
+    "type" => "success",
+    "status" => true,
+    "message" => "categories fetched successfully",
+    "data" => $categories,
+    "pagination" => [
+        "page" => $page,
+        "limit" => $limit,
+        "total" => $total,
+    ],
+], 200);
