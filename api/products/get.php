@@ -1,4 +1,3 @@
-
 <?php
 if (!defined('API_ACCESS')) {
     http_response_code(403);
@@ -26,12 +25,11 @@ if (isset($_GET['name'])) {
             "data" => [],
         ], 400);
     }
-    $sql = "SELECT id, category_id, name, price, is_available  FROM products WHERE name LIKE :name";
+    $sql = "SELECT id, category_id, name, price, is_available FROM products WHERE name LIKE :name";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         ':name' => $name . '%',
     ]);
-
 
     $products = $stmt->fetchAll();
 
