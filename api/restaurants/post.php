@@ -19,7 +19,7 @@ $name = trim($data['name'] ?? '');
 $description = trim($data['description'] ?? '');
 $is_published = $data['is_published'] ?? null;
 
-if (!ctype_digit($owner_id) || (int)$owner_id <= 0) {
+if ((int)$owner_id <= 0) {
     returnJson([
         "type" => "failed",
         "status" => false,

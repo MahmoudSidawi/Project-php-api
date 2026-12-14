@@ -14,7 +14,7 @@ if (!isset($_GET['id'])) {
 }
 
 $id = $_GET['id'];
-if (!is_string($id) || !ctype_digit($id) || $id < 1) {
+if (!is_string($id) || $id < 1) {
     returnJson([
         "type" => "failed",
         "status" => false,
@@ -39,7 +39,7 @@ $price = $data['price'] ?? '';
 $is_available = $data['is_available'] ?? null;
 
 if ((!is_string($category_id) && !is_int($category_id))
-    || !ctype_digit((string)$category_id) || $category_id < 1 || $category_id > 4294967295) {
+    || $category_id < 1 || $category_id > 4294967295) {
     returnJson([
         "type" => "failed",
         "status" => false,

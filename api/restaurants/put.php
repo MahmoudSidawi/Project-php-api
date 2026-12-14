@@ -14,7 +14,7 @@ if (!isset($_GET['id'])) {
 }
 
 $id = $_GET['id'];
-if (!is_string($id) || !ctype_digit($id)) {
+if (!is_string($id)) {
     returnJson([
         "type" => "failed",
         "status" => false,
@@ -56,7 +56,7 @@ $name = trim($data['name'] ?? '');
 $description = trim($data['description'] ?? '');
 $is_published = $data['is_published'] ?? null;
 
-if (!ctype_digit($owner_id) || (int)$owner_id <= 0) {
+if ((int)$owner_id <= 0) {
     returnJson([
         "type" => "failed",
         "status" => false,

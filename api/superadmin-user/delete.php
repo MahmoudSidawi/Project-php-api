@@ -14,7 +14,7 @@ if (!isset($_GET['id'])) {
 }
 
 $id = $_GET['id'];
-if (!is_string($id) || !ctype_digit($id)) {
+if (!is_string($id)) {
     returnJson([
         "type" => "failed",
         "status" => false,

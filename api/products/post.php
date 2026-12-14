@@ -19,8 +19,7 @@ $name = $data['name'] ?? '';
 $price = $data['price'] ?? '';
 $is_available = array_key_exists('is_available', $data) ? $data['is_available'] : 1;
 
-if ((!is_string($category_id) && !is_int($category_id))
-    || !ctype_digit((string)$category_id) || $category_id < 1 || $category_id > 4294967295) {
+if ((is_string($category_id)) || $category_id <= 0) {
     returnJson([
         "type" => "failed",
         "status" => false,
@@ -28,20 +27,19 @@ if ((!is_string($category_id) && !is_int($category_id))
     ], 422);
 }
 
-if (!is_string($name) || trim($name) === '' || mb_strlen(trim($name), 'UTF-8') > 255) {
+if (!is_string($name) || trim($name) === '') {
     returnJson([
         "type" => "failed",
         "status" => false,
-        "message" => "Name must be between 1 and 255 characters",
+        "message" => "Name is required",
     ], 422);
 }
 
-if (!is_numeric($price) || $price < 0 || $price > 99999999.99
-    || round((float)$price, 2) !== (float)$price) {
+if (!is_numeric($price) || $price < 0) {
     returnJson([
         "type" => "failed",
         "status" => false,
-        "message" => "Price must be between 0 and 99999999.99 with up to two decimal places",
+        "message" => "Price must be a non-negative number",
     ], 422);
 }
 
@@ -52,11 +50,6 @@ if (!is_bool($is_available) && !in_array($is_available, [0, 1], true)) {
         "message" => "is_available must be true/false or 0/1",
     ], 422);
 }
-
-$category_id = (int)$category_id;
-$name = trim($name);
-$price = number_format((float)$price, 2, '.', '');
-$is_available = $is_available ? 1 : 0;
 
 $sql = "SELECT id FROM categories WHERE id = :category_id LIMIT 1";
 $stmt = $pdo->prepare($sql);
