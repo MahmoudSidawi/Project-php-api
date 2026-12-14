@@ -41,7 +41,7 @@ if (is_string($restaurant_id) || $restaurant_id <= 0) {
         "type" => "failed",
         "status" => false,
         "message" => "restaurant_id is invalid",
-    ], 422);
+    ], 400);
 }
 
 if (!is_string($name) || trim($name) === '') {
@@ -49,7 +49,7 @@ if (!is_string($name) || trim($name) === '') {
         "type" => "failed",
         "status" => false,
         "message" => "Name is invalid",
-    ], 422);
+    ], 400);
 }
 
 $sql = "SELECT id, restaurant_id, name FROM categories WHERE id = :id";

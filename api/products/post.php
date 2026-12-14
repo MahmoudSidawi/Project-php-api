@@ -24,7 +24,7 @@ if ((is_string($category_id)) || $category_id <= 0) {
         "type" => "failed",
         "status" => false,
         "message" => "category_id is invalid",
-    ], 422);
+    ], 400);
 }
 
 if (!is_string($name) || trim($name) === '') {
@@ -32,7 +32,7 @@ if (!is_string($name) || trim($name) === '') {
         "type" => "failed",
         "status" => false,
         "message" => "Name is required",
-    ], 422);
+    ], 400);
 }
 
 if (!is_numeric($price) || $price < 0) {
@@ -40,7 +40,7 @@ if (!is_numeric($price) || $price < 0) {
         "type" => "failed",
         "status" => false,
         "message" => "Price must be a non-negative number",
-    ], 422);
+    ], 400);
 }
 
 if (!is_bool($is_available) && !in_array($is_available, [0, 1], true)) {
@@ -48,7 +48,7 @@ if (!is_bool($is_available) && !in_array($is_available, [0, 1], true)) {
         "type" => "failed",
         "status" => false,
         "message" => "is_available must be true/false or 0/1",
-    ], 422);
+    ], 400);
 }
 
 $sql = "SELECT id FROM categories WHERE id = :category_id LIMIT 1";

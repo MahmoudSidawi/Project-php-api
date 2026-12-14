@@ -20,7 +20,7 @@ if (!isset($routes[$method])) {
     returnJson([
         "status" => false,
         "message" => "Method not allowed",
-    ], 405);
+    ], 405);+
 }
 
 try {

@@ -24,7 +24,7 @@ if (empty($name)) {
         "type" => "failed",
         "status" => false,
         "message" => "Name is required",
-    ], 422);
+    ], 400);
 }
 
 if (empty($email)) {
@@ -32,7 +32,7 @@ if (empty($email)) {
         "type" => "failed",
         "status" => false,
         "message" => "Email is required",
-    ], 422);
+    ], 400);
 }
 
 if (empty($password)) {
@@ -40,7 +40,7 @@ if (empty($password)) {
         "type" => "failed",
         "status" => false,
         "message" => "Password is required",
-    ], 422);
+    ], 400);
 }
 
 if (!is_string($role) || !in_array($role, ['super_admin', 'owner'], true)) {
@@ -48,7 +48,7 @@ if (!is_string($role) || !in_array($role, ['super_admin', 'owner'], true)) {
         "type" => "failed",
         "status" => false,
         "message" => "Role must be super_admin or owner",
-    ], 422);
+    ], 400);
 }
 
 $sql = "SELECT email FROM users WHERE email = :email LIMIT 1";

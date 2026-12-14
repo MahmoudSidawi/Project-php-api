@@ -60,7 +60,7 @@ if ($user === false) {
             "type" => "failed",
             "status" => false,
             "message" => "Name, email, and role must be strings",
-        ], 422);
+        ], 400);
     }
 
     $name = trim($name);
@@ -72,7 +72,7 @@ if ($user === false) {
             "type" => "failed",
             "status" => false,
             "message" => "Name is required",
-        ], 422);
+        ], 400);
     }
 
     if (empty($email)) {
@@ -80,7 +80,7 @@ if ($user === false) {
             "type" => "failed",
             "status" => false,
             "message" => "Email is required",
-        ], 422);
+        ], 400);
     }
 
     if (!is_string($role) || !in_array($role, ['super_admin', 'owner'], true)) {
@@ -88,7 +88,7 @@ if ($user === false) {
             "type" => "failed",
             "status" => false,
             "message" => "Role must be super_admin or owner",
-        ], 422);
+        ], 400);
     }
 
     $sql = "SELECT id FROM users WHERE email = :email AND id <> :id LIMIT 1";

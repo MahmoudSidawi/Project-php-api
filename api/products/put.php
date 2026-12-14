@@ -44,7 +44,7 @@ if ((!is_string($category_id) && !is_int($category_id))
         "type" => "failed",
         "status" => false,
         "message" => "category_id is invalid",
-    ], 422);
+    ], 400);
 }
 
 if (!is_string($name) || trim($name) === '' || mb_strlen(trim($name), 'UTF-8') > 255) {
@@ -52,7 +52,7 @@ if (!is_string($name) || trim($name) === '' || mb_strlen(trim($name), 'UTF-8') >
         "type" => "failed",
         "status" => false,
         "message" => "Name must be between 1 and 255 characters",
-    ], 422);
+    ], 400);
 }
 
 if (!is_numeric($price) || $price < 0 || $price > 99999999.99
@@ -61,7 +61,7 @@ if (!is_numeric($price) || $price < 0 || $price > 99999999.99
         "type" => "failed",
         "status" => false,
         "message" => "Price must be between 0 and 99999999.99 with up to two decimal places",
-    ], 422);
+    ], 400);
 }
 
 if (!is_bool($is_available) && !in_array($is_available, [0, 1], true)) {
@@ -69,7 +69,7 @@ if (!is_bool($is_available) && !in_array($is_available, [0, 1], true)) {
         "type" => "failed",
         "status" => false,
         "message" => "is_available must be true/false or 0/1",
-    ], 422);
+    ], 400);
 }
 
 $category_id = (int)$category_id;

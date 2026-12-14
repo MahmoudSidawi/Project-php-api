@@ -24,7 +24,7 @@ if ((int)$owner_id <= 0) {
         "type" => "failed",
         "status" => false,
         "message" => "owner_id is invalid",
-    ], 422);
+    ], 400);
 }
 
 if (empty($name)) {
@@ -32,7 +32,7 @@ if (empty($name)) {
         "type" => "failed",
         "status" => false,
         "message" => "Name is required",
-    ], 422);
+    ], 400);
 }
 
 if (empty($description)) {
@@ -40,7 +40,7 @@ if (empty($description)) {
         "type" => "failed",
         "status" => false,
         "message" => "Description is required",
-    ], 422);
+    ], 400);
 }
 
 if (!is_bool($is_published) && !in_array($is_published, [0, 1], true)) {
@@ -48,7 +48,7 @@ if (!is_bool($is_published) && !in_array($is_published, [0, 1], true)) {
         "type" => "failed",
         "status" => false,
         "message" => "is_published must be true/false or 0/1",
-    ], 422);
+    ], 400);
 }
 $is_published = $is_published ? 1 : 0;
 

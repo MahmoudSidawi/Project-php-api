@@ -31,7 +31,7 @@ if (!is_string($email) || trim($email) === '') {
         "type" => "failed",
         "status" => false,
         "message" => "Email is required",
-    ], 422);
+    ], 400);
 }
 
 if (!is_string($password) || trim($password) === '') {
@@ -39,7 +39,7 @@ if (!is_string($password) || trim($password) === '') {
         "type" => "failed",
         "status" => false,
         "message" => "Password is required",
-    ], 422);
+    ], 400);
 }
 
 $email = trim($email);
