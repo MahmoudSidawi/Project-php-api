@@ -40,3 +40,19 @@
   font-size: 1.25rem;
   font-weight: 700;
 }
+
+.restaurant-search {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 16px;
+    padding: 8px 12px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.restaurant-search:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}

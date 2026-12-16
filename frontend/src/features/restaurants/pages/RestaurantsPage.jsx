@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getRestaurants } from "../api/restaurantsApi";
+import { getRestaurants, searchRestaurants } from "../api/restaurantsApi";
 import RestaurantCard from "../components/RestaurantCard";
 import "../styles/restaurants.css";
 
@@ -7,55 +7,82 @@ function RestaurantsPage() {
     const [restaurant, setRestaurant] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [searchName, setSearchName] = useState("");
 
     useEffect(() => {
         const controller = new AbortController();
+        const name = searchName.trim();
 
-        async function RestaurantsFetch() {
+        async function fetchRestaurants() {
+            setLoading(true);
+            setError(null);
+
             try {
-                const data = await getRestaurants(controller.signal);
+                let data;
+                if (name === "") {
+                    data = await getRestaurants(controller.signal);
+                } else {
+                    data = await searchRestaurants(name, controller.signal);
+                }
 
-                setRestaurant(data);
-
+                if (!controller.signal.aborted) {
+                    setRestaurant(data);
+                }
             } catch (error) {
                 if (!controller.signal.aborted) {
                     setError(error.message);
                 }
-            }
-            finally {
+            } finally {
                 if (!controller.signal.aborted) {
                     setLoading(false);
                 }
             }
         }
 
-        RestaurantsFetch();
+        let timeoutId;
+        if (name === "") {
+            fetchRestaurants();
+        } else {
+            timeoutId = setTimeout(fetchRestaurants, 300);
+        }
 
-        return () => controller.abort();
-    }, []);
+        return () => {
+            clearTimeout(timeoutId);
+            controller.abort();
+        };
+    }, [searchName]);
+
+    const publishedRestaurants = (restaurant ?? []).filter(item => Number(item.is_published) === 1);
+    let results;
 
     if (loading) {
-        return <p>Loading restaurant...</p>;
-    }
-
-    if (error) {
-        return <p>{error}</p>;
-    }
-
-    if (!restaurant?.length) {
-        return <p>No restaurants found.</p>;
+        results = <p>Loading restaurants...</p>;
+    } else if (error) {
+        results = <p>{error}</p>;
+    } else if (publishedRestaurants.length === 0) {
+        results = <p>No restaurants found.</p>;
+    } else {
+        results = (
+            <div className="restaurants-grid">
+                {publishedRestaurants.map(item => (
+                    <RestaurantCard key={item.id} restaurant={item} />
+                ))}
+            </div>
+        );
     }
 
     return (
         <main className="restaurants-page">
-            <h1>All the restaurants</h1>
-            <div className="restaurants-grid">
-                {restaurant
-                    .filter(item => Number(item.is_published) === 1)
-                    .map(item => (
-                        <RestaurantCard key={item.id} restaurant={item} />
-                    ))}
-            </div>
+            <h1>The restaurants</h1>
+            <input
+                className="restaurant-search"
+                type="text"
+                value={searchName}
+                placeholder="Search by name"
+                aria-label="Search restaurants by name"
+                onChange={(event) => setSearchName(event.target.value)}
+            />
+            {results}
         </main>
     );
 }
