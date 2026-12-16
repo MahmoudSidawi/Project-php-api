@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { getRestaurantMenu } from "../api/menuApi";
 import RestaurantHeader from "../components/RestaurantHeader";
-
+import "../styles/menu.css";
 import CategorySection from "../components/CategorySection"
 
-function MenuPage() {
+function MenuPage({ restaurantId }) {
     const [restaurant, setRestaurant] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -14,7 +14,7 @@ function MenuPage() {
 
         async function fetchMenu() {
             try {
-                const data = await getRestaurantMenu(1, controller.signal);
+                const data = await getRestaurantMenu(restaurantId, controller.signal);
 
                 setRestaurant(data);
 
@@ -33,7 +33,7 @@ function MenuPage() {
         fetchMenu();
 
         return () => controller.abort();
-    }, []);
+    }, [restaurantId]);
 
     if (loading) {
         return <p>Loading restaurant...</p>;

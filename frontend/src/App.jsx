@@ -1,7 +1,7 @@
-import  RestaurantsPage from "./features/restaurants/pages/RestaurantsPage";
+import AppRoutes from "./routes/AppRoutes";
+
 function App() {
-    
-    return <RestaurantsPage />;
+    return <AppRoutes />;
 }
 
 export default App;
