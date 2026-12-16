@@ -50,9 +50,11 @@ function RestaurantsPage() {
         <main className="restaurants-page">
             <h1>All the restaurants</h1>
             <div className="restaurants-grid">
-                {restaurant.map(item => (
-                    <RestaurantCard key={item.id} restaurant={item} />
-                ))}
+                {restaurant
+                    .filter(item => Number(item.is_published) === 1)
+                    .map(item => (
+                        <RestaurantCard key={item.id} restaurant={item} />
+                    ))}
             </div>
         </main>
     );
