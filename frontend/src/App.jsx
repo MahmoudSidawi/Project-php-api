@@ -1,8 +1,7 @@
-import MenuPage from "./features/menu/pages/MenuPage";
-
+import  RestaurantsPage from "./features/restaurants/pages/RestaurantsPage";
 function App() {
     
-    return <MenuPage />;
+    return <RestaurantsPage />;
 }
 
 export default App;

@@ -1,5 +1,5 @@
-export async function getRestaurantMenu(id, signal) {
-    const response = await fetch(`/api/restaurant.php`, {signal});
+export async function getRestaurants(signal) {
+    const response = await fetch(`/api/restaurants.php`, {signal});
 
     const result = await response.json();
 
