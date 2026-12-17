@@ -15,7 +15,7 @@ export async function searchRestaurants(name, signal) {
 
     const result = await response.json();
 
-    if (response.status === 404 && Array.isArray(result.data) && result.data.length === 0) {
+    if (response.status === 404 && result.data.length === 0) {
         return result.data;
     }
 

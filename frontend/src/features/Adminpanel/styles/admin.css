@@ -1,0 +1,184 @@
+.admin-layout {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+    text-align: left;
+}
+
+.admin-layout__content {
+    flex: 1 1 30rem;
+    min-width: 0;
+    padding: 1.5rem;
+}
+
+.admin-sidebar {
+    flex: 0 1 12rem;
+    padding: 1.5rem;
+}
+
+.admin-sidebar__nav {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.admin-sidebar__link {
+    color: inherit;
+    font-weight: 400;
+}
+
+.admin-sidebar__link[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.admin-list h1 {
+    margin: 0 0 1.25rem;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+}
+
+.admin-toolbar,
+.admin-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-toolbar {
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.admin-list button,
+.admin-toolbar input {
+    background: var(--bg);
+    color: var(--text-h);
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    padding: 0.5rem 0.75rem;
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+.admin-toolbar input {
+    width: 19rem;
+    min-width: 0;
+}
+
+.admin-list button:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.admin-list .admin-add {
+    background: #7326b5;
+    border-color: #7326b5;
+    color: white;
+    padding-inline: 1.4rem;
+}
+
+.admin-list .admin-delete {
+    color: light-dark(#b42318, #ff9990);
+}
+
+.admin-table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+}
+
+.admin-list table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.admin-list th,
+.admin-list td {
+    padding: 0.75rem;
+    overflow-wrap: break-word;
+    max-width: 16rem;
+}
+
+.admin-list th {
+    color: var(--text-h);
+    font-weight: 600;
+}
+
+.admin-list thead {
+    background: var(--accent-bg);
+    white-space: nowrap;
+}
+
+.admin-list tbody tr {
+    border-top: 1px solid var(--border);
+}
+
+.admin-list th:last-child {
+    width: 1%;
+}
+
+.admin-actions button {
+    padding: 0.3rem 0.55rem;
+}
+
+.admin-list button:enabled {
+    cursor: pointer;
+}
+
+.admin-modal {
+    box-sizing: border-box;
+    width: min(26rem, 92vw);
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+    padding: 1.5rem;
+    background: var(--bg);
+    color: var(--text-h);
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+
+.admin-modal::backdrop {
+    background: rgb(15 10 25 / 55%);
+}
+
+.admin-modal fieldset {
+    display: grid;
+    gap: 1rem;
+    border: 0;
+    padding: 0;
+    margin: 1rem 0 0;
+    min-width: 0;
+}
+
+.admin-modal label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+}
+
+.admin-modal input:not([type="checkbox"]),
+.admin-modal textarea,
+.admin-modal select {
+    min-width: 0;
+    padding: 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 0.4rem;
+    background: var(--bg);
+    color: inherit;
+    font: inherit;
+}
+
+.admin-modal .admin-checkbox {
+    display: flex;
+    align-items: center;
+}
+
+.admin-modal .admin-actions {
+    justify-content: flex-end;
+}
+
+.admin-modal [role="alert"] {
+    color: light-dark(#b42318, #ff9990);
+}
