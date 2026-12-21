@@ -3,6 +3,7 @@ import AdminLayout from "../features/Adminpanel/layouts/AdminLayout";
 import DashboardPage from "../features/Adminpanel/pages/DashboardPage";
 import AdminRestaurantsPage from "../features/Adminpanel/pages/RestaurantsPage";
 import UsersPage from "../features/Adminpanel/pages/UsersPage";
+import LoginPage from "../features/auth/pages/LoginPage";
 import CartPage from "../features/menu/pages/CartPage";
 import MenuPage from "../features/menu/pages/MenuPage";
 import RestaurantsPage from "../features/restaurants/pages/RestaurantsPage";
@@ -19,10 +20,11 @@ function CartRoute() {
     return <CartPage key={restaurantId} restaurantId={restaurantId} />;
 }
 
-export default function AppRoutes() {
+export default function AppRoutes({ onLogin }) {
     return (
         <Routes>
             <Route path="/" element={<RestaurantsPage />} />
+            <Route path="/login" element={<LoginPage onLogin={onLogin} />} />
             <Route path="/restaurants/:restaurantId/menu" element={<MenuRoute />} />
             <Route path="/restaurants/:restaurantId/cart" element={<CartRoute />} />
             <Route path="/admin" element={<AdminLayout />}>
