@@ -1,6 +1,6 @@
 import ProductCard from "./ProductCard";
 
-function CategorySection({ category }) {
+function CategorySection({ category, cartItems, onAddProduct }) {
     const availableProducts = category.products.filter(
         product => Number(product.is_available) === 1
     );
@@ -12,7 +12,12 @@ function CategorySection({ category }) {
             {availableProducts.length > 0 ? (
                 <div className="menu-category__products">
                     {availableProducts.map(product => (
-                        <ProductCard key={product.id} product={product} />
+                        <ProductCard
+                            key={product.id}
+                            product={product}
+                            isInCart={cartItems.some(item => item.id === product.id)}
+                            onAddProduct={onAddProduct}
+                        />
                     ))}
                 </div>
             ) : (

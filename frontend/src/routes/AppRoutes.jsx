@@ -3,6 +3,7 @@ import AdminLayout from "../features/Adminpanel/layouts/AdminLayout";
 import DashboardPage from "../features/Adminpanel/pages/DashboardPage";
 import AdminRestaurantsPage from "../features/Adminpanel/pages/RestaurantsPage";
 import UsersPage from "../features/Adminpanel/pages/UsersPage";
+import CartPage from "../features/menu/pages/CartPage";
 import MenuPage from "../features/menu/pages/MenuPage";
 import RestaurantsPage from "../features/restaurants/pages/RestaurantsPage";
 
@@ -12,11 +13,18 @@ function MenuRoute() {
     return <MenuPage key={restaurantId} restaurantId={restaurantId} />;
 }
 
+function CartRoute() {
+    const { restaurantId } = useParams();
+
+    return <CartPage key={restaurantId} restaurantId={restaurantId} />;
+}
+
 export default function AppRoutes() {
     return (
         <Routes>
             <Route path="/" element={<RestaurantsPage />} />
             <Route path="/restaurants/:restaurantId/menu" element={<MenuRoute />} />
+            <Route path="/restaurants/:restaurantId/cart" element={<CartRoute />} />
             <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<DashboardPage />} />
                 <Route path="restaurants" element={<AdminRestaurantsPage />} />

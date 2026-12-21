@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router";
 import { getRestaurantMenu } from "../api/menuApi";
+import CategorySection from "../components/CategorySection";
 import RestaurantHeader from "../components/RestaurantHeader";
+import useCart from "../useCart";
 import "../styles/menu.css";
-import CategorySection from "../components/CategorySection"
 
 function MenuPage({ restaurantId }) {
     const [restaurant, setRestaurant] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const { items, itemCount, addProduct, saveFailed } = useCart(restaurantId);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -47,18 +50,28 @@ function MenuPage({ restaurantId }) {
         return <p>Restaurant not found.</p>;
     }
 
-   return (
-    <main>
-        <RestaurantHeader restaurant={restaurant} />
-
-        {restaurant.categories.map(category => (
-            <CategorySection
-                key={category.id}
-                category={category}
+    return (
+        <main className="menu-page">
+            <nav className="menu-navigation" aria-label="Restaurant navigation">
+                <Link to="/">← Back to restaurants</Link>
+            </nav>
+            <RestaurantHeader
+                restaurant={restaurant}
+                cartPath={`/restaurants/${restaurantId}/cart`}
+                itemCount={itemCount}
             />
-        ))}
-    </main>
-);
+            {saveFailed && <p role="alert">Your browser couldn't save this cart.</p>}
+
+            {restaurant.categories.map(category => (
+                <CategorySection
+                    key={category.id}
+                    category={category}
+                    cartItems={items}
+                    onAddProduct={addProduct}
+                />
+            ))}
+        </main>
+    );
 }
 
 export default MenuPage;
