@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-function FormDialog({ title, confirmText, cancelText = "Cancel", onConfirm, onClose, onSuccess, children }) {
+function FormDialog({ title, confirmText, onConfirm, onClose, children }) {
     const dialogRef = useRef(null);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -25,9 +25,8 @@ function FormDialog({ title, confirmText, cancelText = "Cancel", onConfirm, onCl
         setError("");
 
         try {
-            // Wait for the save or delete request before refreshing the table.
             await onConfirm();
-            onSuccess();
+            onClose(true);
         } catch (error) {
             setError(error.message);
             setSaving(false);
@@ -37,7 +36,7 @@ function FormDialog({ title, confirmText, cancelText = "Cancel", onConfirm, onCl
     function handleCancel(event) {
         event.preventDefault();
         if (!saving) {
-            onClose();
+            onClose(false);
         }
     }
 
@@ -55,12 +54,12 @@ function FormDialog({ title, confirmText, cancelText = "Cancel", onConfirm, onCl
         >
             <form onSubmit={handleSubmit}>
                 <h2 id="modal-title">{title}</h2>
-                <fieldset disabled={saving}>
+                <fieldset>
                     {children}
                     {error && <p role="alert">{error}</p>}
                     <div className="admin-actions">
-                        <button type="button" onClick={onClose}>
-                            {cancelText}
+                        <button type="button" onClick={handleCancel}>
+                            Cancel
                         </button>
                         <button type="submit" className="admin-add">
                             {buttonText}

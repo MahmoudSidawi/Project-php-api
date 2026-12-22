@@ -4,7 +4,7 @@ import { getCategories } from "../api/categoriesApi";
 import { createProduct, updateProduct } from "../api/productsApi";
 import FormDialog from "../../../components/FormDialog";
 
-function ProductForm({ item, onClose, onSuccess }) {
+function ProductForm({ item, onClose }) {
     const { restaurant } = useOutletContext();
     const restaurantId = restaurant.id;
     const [categories, setCategories] = useState([]);
@@ -68,7 +68,6 @@ function ProductForm({ item, onClose, onSuccess }) {
             confirmText={action}
             onConfirm={saveProduct}
             onClose={onClose}
-            onSuccess={onSuccess}
         >
             <label>
                 Name

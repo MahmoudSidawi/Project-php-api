@@ -2,7 +2,7 @@ import { useState } from "react";
 import { createUser, updateUser } from "../api/usersApi";
 import FormDialog from "../../../components/FormDialog";
 
-function UserForm({ item, onClose, onSuccess }) {
+function UserForm({ item, onClose }) {
     const [name, setName] = useState(item ? item.name : "");
     const [email, setEmail] = useState(item ? item.email : "");
     const [password, setPassword] = useState("");
@@ -35,7 +35,6 @@ function UserForm({ item, onClose, onSuccess }) {
             confirmText={action}
             onConfirm={saveUser}
             onClose={onClose}
-            onSuccess={onSuccess}
         >
             <label>
                 Name

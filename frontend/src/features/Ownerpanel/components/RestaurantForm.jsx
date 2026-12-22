@@ -2,7 +2,7 @@ import { useState } from "react";
 import { UpdateRestaurants } from "../../Adminpanel/api/restaurantsApi";
 import FormDialog from "../../../components/FormDialog";
 
-function RestaurantForm({ item, onClose, onSaved, onSuccess }) {
+function RestaurantForm({ item, onClose, onSaved }) {
     const [name, setName] = useState(item.name);
     const [description, setDescription] = useState(item.description);
     const [published, setPublished] = useState(Number(item.is_published) === 1);
@@ -26,7 +26,6 @@ function RestaurantForm({ item, onClose, onSaved, onSuccess }) {
             confirmText="Update"
             onConfirm={saveRestaurant}
             onClose={onClose}
-            onSuccess={onSuccess}
         >
             <label>
                 Name

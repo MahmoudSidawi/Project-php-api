@@ -3,7 +3,7 @@ import { useOutletContext } from "react-router";
 import { createCategory, updateCategory } from "../api/categoriesApi";
 import FormDialog from "../../../components/FormDialog";
 
-function CategoryForm({ item, onClose, onSuccess }) {
+function CategoryForm({ item, onClose }) {
     const { restaurant } = useOutletContext();
     const [name, setName] = useState(item ? item.name : "");
 
@@ -32,7 +32,6 @@ function CategoryForm({ item, onClose, onSuccess }) {
             confirmText={action}
             onConfirm={saveCategory}
             onClose={onClose}
-            onSuccess={onSuccess}
         >
             <label>
                 Name

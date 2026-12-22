@@ -72,15 +72,14 @@ function CrudTable({ title, getItems, searchItems, columns, renderCells, Form, d
         await deleteItem(selectedItem.id);
     }
 
-    function closeModal() {
+    function closeModal(saved) {
         setModal("");
         setSelectedItem(null);
-    }
 
-    function handleSuccess() {
-        closeModal();
-        setLoading(true);
-        setRefresh(refresh + 1);
+        if (saved) {
+            setLoading(true);
+            setRefresh(refresh + 1);
+        }
     }
 
     function messageRow(message) {
@@ -142,16 +141,14 @@ function CrudTable({ title, getItems, searchItems, columns, renderCells, Form, d
                 </table>
             </div>
             {modal === "form" && (
-                <Form item={selectedItem} onClose={closeModal} onSuccess={handleSuccess} />
+                <Form item={selectedItem} onClose={closeModal} />
             )}
             {modal === "delete" && (
                 <FormDialog
                     title="Confirm delete"
-                    confirmText="Yes"
-                    cancelText="No"
+                    confirmText="Delete"
                     onConfirm={confirmDelete}
                     onClose={closeModal}
-                    onSuccess={handleSuccess}
                 >
                     <p>Are you sure you want to delete <strong>{selectedItem.name}</strong>?</p>
                 </FormDialog>

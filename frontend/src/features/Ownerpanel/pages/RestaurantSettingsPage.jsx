@@ -30,7 +30,6 @@ export default function RestaurantSettingsPage() {
                     item={restaurant}
                     onClose={closeModal}
                     onSaved={setRestaurant}
-                    onSuccess={closeModal}
                 />
             )}
         </section>

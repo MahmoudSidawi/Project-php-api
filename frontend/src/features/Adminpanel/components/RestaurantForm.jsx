@@ -3,7 +3,7 @@ import { CreateRestaurants, UpdateRestaurants } from "../api/restaurantsApi";
 import { getOwnedRestaurant } from "../../Ownerpanel/api/restaurantsApi";
 import FormDialog from "../../../components/FormDialog";
 
-function RestaurantForm({ item, onClose, onSuccess }) {
+function RestaurantForm({ item, onClose }) {
     // Add starts with empty fields. Update starts with the selected row.
     const [name, setName] = useState(item ? item.name : "");
     const [ownerId, setOwnerId] = useState(item ? item.owner_id : "");
@@ -44,7 +44,6 @@ function RestaurantForm({ item, onClose, onSuccess }) {
             confirmText={action}
             onConfirm={saveRestaurant}
             onClose={onClose}
-            onSuccess={onSuccess}
         >
             <label>
                 Name

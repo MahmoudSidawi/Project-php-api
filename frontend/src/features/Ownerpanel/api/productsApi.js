@@ -1,5 +1,5 @@
 export async function getProducts(restaurantId, signal) {
-    const response = await fetch(`/api/menu.php?id=${encodeURIComponent(restaurantId)}`, { signal: signal });
+    const response = await fetch(`/api/restaurant-products.php?restaurant_id=${encodeURIComponent(restaurantId)}`, { signal: signal });
 
     const result = await response.json();
 
@@ -7,17 +7,7 @@ export async function getProducts(restaurantId, signal) {
         throw new Error(result.message);
     }
 
-    const products = [];
-    for (const category of result.data.categories) {
-        for (const product of category.products) {
-            products.push({
-                ...product,
-                categoryId: category.id,
-                categoryName: category.name,
-            });
-        }
-    }
-    return products;
+    return result.data;
 }
 
 export async function searchProducts(restaurantId, name, signal) {
