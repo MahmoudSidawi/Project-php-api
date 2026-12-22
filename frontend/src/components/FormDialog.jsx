@@ -1,19 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 function FormDialog({ title, confirmText, onConfirm, onClose, children }) {
-    const dialogRef = useRef(null);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
-
-    // Open the browser's dialog when React adds it to the page.
-    useEffect(() => {
-        const dialog = dialogRef.current;
-        dialog.showModal();
-
-        return () => {
-            dialog.close();
-        };
-    }, []);
 
     async function handleSubmit(event) {
         event.preventDefault();
@@ -46,15 +35,10 @@ function FormDialog({ title, confirmText, onConfirm, onClose, children }) {
     }
 
     return (
-        <dialog
-            ref={dialogRef}
-            className="admin-modal"
-            aria-labelledby="modal-title"
-            onCancel={handleCancel}
-        >
+        <dialog open className="admin-modal" aria-labelledby="modal-title">
             <form onSubmit={handleSubmit}>
                 <h2 id="modal-title">{title}</h2>
-                <fieldset>
+                <div className="form-fields">
                     {children}
                     {error && <p role="alert">{error}</p>}
                     <div className="admin-actions">
@@ -65,7 +49,7 @@ function FormDialog({ title, confirmText, onConfirm, onClose, children }) {
                             {buttonText}
                         </button>
                     </div>
-                </fieldset>
+                </div>
             </form>
         </dialog>
     );
