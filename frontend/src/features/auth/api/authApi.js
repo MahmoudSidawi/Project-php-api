@@ -29,6 +29,6 @@ export async function logout() {
     const result = await response.json().catch(() => null);
 
     if (!response.ok || !result?.status) {
-        throw new Error(result?.message || "Couldn’t log out. Please try again.");
+        throw new Error(result?.message || "Couldn't log out. Please try again.");
     }
 }
