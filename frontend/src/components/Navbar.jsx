@@ -25,11 +25,12 @@ function Navbar({ user }) {
             <Link to="/">Restaurants</Link>
             <div className="site-navbar-links">
                 {user?.role === "super_admin" && <Link to="/admin">Dashboard</Link>}
+                {user?.role === "owner" && <Link to="/owner">Dashboard</Link>}
                 {user ? (
                     <>
                         <span>{user.name}</span>
                         <button type="button" onClick={handleLogout} disabled={loggingOut}>
-                            {loggingOut ? "Logging out…" : "Log out"}
+                            Log out
                         </button>
                         {error && <span role="alert">{error}</span>}
                     </>

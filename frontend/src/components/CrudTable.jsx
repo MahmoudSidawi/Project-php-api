@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import AdminModal from "./AdminModal";
+import FormDialog from "./FormDialog";
 
-function AdminTable({ title, getItems, searchItems, columns, renderCells, Form, deleteItem }) {
+function CrudTable({ title, getItems, searchItems, columns, renderCells, Form, deleteItem }) {
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -145,7 +145,7 @@ function AdminTable({ title, getItems, searchItems, columns, renderCells, Form, 
                 <Form item={selectedItem} onClose={closeModal} onSuccess={handleSuccess} />
             )}
             {modal === "delete" && (
-                <AdminModal
+                <FormDialog
                     title="Confirm delete"
                     confirmText="Yes"
                     cancelText="No"
@@ -154,10 +154,10 @@ function AdminTable({ title, getItems, searchItems, columns, renderCells, Form, 
                     onSuccess={handleSuccess}
                 >
                     <p>Are you sure you want to delete <strong>{selectedItem.name}</strong>?</p>
-                </AdminModal>
+                </FormDialog>
             )}
         </section>
     );
 }
 
-export default AdminTable;
+export default CrudTable;

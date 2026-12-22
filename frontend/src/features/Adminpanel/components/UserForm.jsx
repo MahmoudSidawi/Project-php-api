@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createUser, updateUser } from "../api/usersApi";
-import AdminModal from "./AdminModal";
+import FormDialog from "../../../components/FormDialog";
 
 function UserForm({ item, onClose, onSuccess }) {
     const [name, setName] = useState(item ? item.name : "");
@@ -30,7 +30,7 @@ function UserForm({ item, onClose, onSuccess }) {
     }
 
     return (
-        <AdminModal
+        <FormDialog
             title={action + " User"}
             confirmText={action}
             onConfirm={saveUser}
@@ -80,7 +80,7 @@ function UserForm({ item, onClose, onSuccess }) {
                     <option value="super_admin">Super admin</option>
                 </select>
             </label>
-        </AdminModal>
+        </FormDialog>
     );
 }
 

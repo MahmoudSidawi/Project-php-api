@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { CreateRestaurants, UpdateRestaurants } from "../api/restaurantsApi";
-import AdminModal from "./AdminModal";
+import { getOwnedRestaurant } from "../../Ownerpanel/api/restaurantsApi";
+import FormDialog from "../../../components/FormDialog";
 
 function RestaurantForm({ item, onClose, onSuccess }) {
     // Add starts with empty fields. Update starts with the selected row.
@@ -22,6 +23,13 @@ function RestaurantForm({ item, onClose, onSuccess }) {
             is_published: published,
         };
 
+        if (!item || Number(item.owner_id) !== restaurant.owner_id) {
+            const ownedRestaurant = await getOwnedRestaurant(restaurant.owner_id);
+            if (ownedRestaurant) {
+                throw new Error("This owner already has a restaurant.");
+            }
+        }
+
         if (item) {
             restaurant.id = item.id;
             await UpdateRestaurants(restaurant);
@@ -31,7 +39,7 @@ function RestaurantForm({ item, onClose, onSuccess }) {
     }
 
     return (
-        <AdminModal
+        <FormDialog
             title={action + " Restaurant"}
             confirmText={action}
             onConfirm={saveRestaurant}
@@ -77,7 +85,7 @@ function RestaurantForm({ item, onClose, onSuccess }) {
                 />
                 Published
             </label>
-        </AdminModal>
+        </FormDialog>
     );
 }
 

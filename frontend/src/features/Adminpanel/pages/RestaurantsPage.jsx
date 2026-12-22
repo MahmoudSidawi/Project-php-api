@@ -1,10 +1,10 @@
 import { getRestaurants, searchRestaurants, DeleteRestaurants } from "../api/restaurantsApi";
 import RestaurantForm from "../components/RestaurantForm";
-import AdminTable from "../components/AdminTable";
+import CrudTable from "../../../components/CrudTable";
 
 export default function AdminRestaurantsPage() {
     return (
-        <AdminTable
+        <CrudTable
             title="Restaurants"
             Form={RestaurantForm}
             deleteItem={DeleteRestaurants}

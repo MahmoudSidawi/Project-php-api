@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-function AdminModal({ title, confirmText, cancelText = "Cancel", onConfirm, onClose, onSuccess, children }) {
+function FormDialog({ title, confirmText, cancelText = "Cancel", onConfirm, onClose, onSuccess, children }) {
     const dialogRef = useRef(null);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
@@ -72,4 +72,4 @@ function AdminModal({ title, confirmText, cancelText = "Cancel", onConfirm, onCl
     );
 }
 
-export default AdminModal;
+export default FormDialog;

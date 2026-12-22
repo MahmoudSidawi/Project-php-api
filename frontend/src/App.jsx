@@ -4,7 +4,7 @@ import { getCurrentUser } from "./features/auth/api/authApi";
 import AppRoutes from "./routes/AppRoutes";
 
 function App() {
-    const [user, setUser] = useState(null);
+    const [user, setUser] = useState(undefined);
 
     useEffect(() => {
         const controller = new AbortController();
@@ -13,10 +13,12 @@ function App() {
             try {
                 const savedUser = await getCurrentUser(controller.signal);
                 if (!controller.signal.aborted) {
-                    setUser(savedUser);
+                    setUser(current => current === undefined ? savedUser : current);
                 }
             } catch {
-                // Keep the public pages available if the session check fails.
+                if (!controller.signal.aborted) {
+                    setUser(current => current === undefined ? null : current);
+                }
             }
         }
 
@@ -27,7 +29,7 @@ function App() {
     return (
         <>
             <Navbar user={user} />
-            <AppRoutes onLogin={setUser} />
+            <AppRoutes user={user} onLogin={setUser} />
         </>
     );
 }

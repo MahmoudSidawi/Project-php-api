@@ -16,7 +16,11 @@ function LoginPage({ onLogin }) {
         try {
             const user = await login(form.get("email"), form.get("password"));
             onLogin(user);
-            navigate(user.role === "super_admin" ? "/admin" : "/", { replace: true });
+            if (user.role === "super_admin") {
+                navigate("/admin", { replace: true });
+            } else {
+                navigate("/owner", { replace: true });
+            }
         } catch (error) {
             setError(error.message);
         } finally {
@@ -35,7 +39,7 @@ function LoginPage({ onLogin }) {
                 <input id="login-password" name="password" type="password" autoComplete="current-password" required />
 
                 {error && <p role="alert">{error}</p>}
-                <button type="submit" disabled={loading}>{loading ? "Logging in…" : "Log in"}</button>
+                <button type="submit" disabled={loading}>Log in</button>
             </form>
         </main>
     );

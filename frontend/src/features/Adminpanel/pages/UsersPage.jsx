@@ -1,10 +1,10 @@
 import { getUsers, searchUsers, deleteUser } from "../api/usersApi";
 import UserForm from "../components/UserForm";
-import AdminTable from "../components/AdminTable";
+import CrudTable from "../../../components/CrudTable";
 
 export default function UsersPage() {
     return (
-        <AdminTable
+        <CrudTable
             title="Users"
             Form={UserForm}
             deleteItem={deleteUser}
