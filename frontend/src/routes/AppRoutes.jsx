@@ -33,7 +33,7 @@ export default function AppRoutes({ user, onLogin }) {
             <Route path="/restaurants/:restaurantId/cart" element={<CartRoute />} />
             {user?.role === "super_admin" && (
             <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<DashboardPage />} />
+                <Route index element={<DashboardPage user={user} />} />
                 <Route path="restaurants" element={<AdminRestaurantsPage />} />
                 <Route path="users" element={<UsersPage />} />
             </Route>
