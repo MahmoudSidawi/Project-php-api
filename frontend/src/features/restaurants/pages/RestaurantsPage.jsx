@@ -79,7 +79,6 @@ function RestaurantsPage() {
                 type="text"
                 value={searchName}
                 placeholder="Search by name"
-                aria-label="Search restaurants by name"
                 onChange={(event) => setSearchName(event.target.value)}
             />
             {results}

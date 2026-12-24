@@ -115,13 +115,12 @@ function CrudTable({ title, getItems, searchItems, columns, renderCells, Form, d
                     type="search"
                     value={searchName}
                     placeholder="Search by name"
-                    aria-label={`Search ${title.toLowerCase()} by name`}
                     onChange={(event) => setSearchName(event.target.value)}
                 />
                 <button className="admin-add" type="button" onClick={handleAdd}>Add</button>
             </div>
             <div className="admin-table-scroll">
-                <table aria-label={title}>
+                <table>
                     <thead>
                         <tr>
                             {columns.map(column => (

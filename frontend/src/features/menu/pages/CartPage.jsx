@@ -7,9 +7,8 @@ function CartPage({ restaurantId }) {
 
     return (
         <main className="menu-cart-page">
-            <nav className="menu-navigation" aria-label="Restaurant navigation">
+            <nav className="menu-navigation">
                 <Link to={`/restaurants/${restaurantId}/menu`}>← Back to menu</Link>
-                <Link to="/">Back to restaurants</Link>
             </nav>
             <h1>Cart</h1>
 
@@ -27,10 +26,10 @@ function CartPage({ restaurantId }) {
                             </div>
 
                             <div className="menu-cart-actions">
-                                <button type="button" onClick={() => decreaseProduct(item.id)} aria-label={`Decrease ${item.name} quantity`}>-</button>
+                                <button type="button" onClick={() => decreaseProduct(item.id)}>-</button>
                                 <span aria-live="polite">{item.quantity}</span>
-                                <button type="button" onClick={() => addProduct(item)} aria-label={`Increase ${item.name} quantity`}>+</button>
-                                <button type="button" onClick={() => removeProduct(item.id)} aria-label={`Remove ${item.name}`}>Remove</button>
+                                <button type="button" onClick={() => addProduct(item)}>+</button>
+                                <button type="button" onClick={() => removeProduct(item.id)}>Remove</button>
                             </div>
                         </li>
                     ))}

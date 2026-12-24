@@ -7,7 +7,7 @@ function RestaurantHeader({ restaurant, cartPath, itemCount }) {
                 <h1>{restaurant.name}</h1>
                 <p>{restaurant.description}</p>
             </div>
-            <Link className="menu-cart-link" to={cartPath} aria-label={`Cart, ${itemCount} items`}>
+            <Link className="menu-cart-link" to={cartPath}>
                 <span aria-hidden="true">🛒</span>
                 <span className="menu-cart-count" aria-hidden="true">{itemCount}</span>
             </Link>

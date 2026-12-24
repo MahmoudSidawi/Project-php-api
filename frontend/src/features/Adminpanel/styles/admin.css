@@ -128,6 +128,11 @@
 }
 
 .admin-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    max-height: 92dvh;
+    overflow-y: auto;
     box-sizing: border-box;
     width: min(26rem, 92vw);
     border: 1px solid var(--border);

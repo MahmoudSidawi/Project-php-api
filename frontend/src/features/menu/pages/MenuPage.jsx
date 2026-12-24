@@ -52,7 +52,7 @@ function MenuPage({ restaurantId }) {
 
     return (
         <main className="menu-page">
-            <nav className="menu-navigation" aria-label="Restaurant navigation">
+            <nav className="menu-navigation">
                 <Link to="/">← Back to restaurants</Link>
             </nav>
             <RestaurantHeader

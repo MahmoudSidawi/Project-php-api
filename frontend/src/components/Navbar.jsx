@@ -21,7 +21,7 @@ function Navbar({ user }) {
     }
 
     return (
-        <nav className="site-navbar" aria-label="Main navigation">
+        <nav className="site-navbar">
             <Link to="/">Restaurants</Link>
             <div className="site-navbar-links">
                 {user?.role === "super_admin" && <Link to="/admin">Dashboard</Link>}

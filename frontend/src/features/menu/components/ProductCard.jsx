@@ -4,7 +4,7 @@ function ProductCard({ product, isInCart, onAddProduct }) {
             <h3>{product.name}</h3>
             <p>${product.price}</p>
 
-            <button type="button" onClick={() => onAddProduct(product)}>
+            <button  disabled={isInCart} type="button" onClick={() => onAddProduct(product)}>
                 {isInCart ? "Added to cart" : "Add to cart"}
             </button>
         </article>
