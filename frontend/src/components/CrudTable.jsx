@@ -82,22 +82,15 @@ function CrudTable({ title, getItems, searchItems, columns, renderCells, Form, d
         }
     }
 
-    function messageRow(message) {
-        return (
-            <tr>
-                <td colSpan={columns.length + 1} role="status">{message}</td>
-            </tr>
-        );
-    }
-
+    let message;
     let results;
 
     if (loading) {
-        results = messageRow(`Loading ${title.toLowerCase()}...`);
+        message = `Loading ${title.toLowerCase()}...`;
     } else if (error) {
-        results = messageRow(error);
+        message = error;
     } else if (items.length === 0) {
-        results = messageRow(`No ${title.toLowerCase()} found.`);
+        message = `No ${title.toLowerCase()} found.`;
     } else {
         results = items.map(item => (
             <tr key={item.id}>
@@ -139,6 +132,7 @@ function CrudTable({ title, getItems, searchItems, columns, renderCells, Form, d
                     </thead>
                     <tbody>{results}</tbody>
                 </table>
+                {message && <p role="status">{message}</p>}
             </div>
             {modal === "form" && (
                 <Form item={selectedItem} onClose={closeModal} />

@@ -42,9 +42,7 @@ function ProductForm({ item, onClose }) {
         action = "Update";
     }
 
-    const selectedCategoryId = categories.some(category => String(category.id) === String(categoryId))
-        ? categoryId
-        : "";
+    const selectedCategoryId = categories.some(category => String(category.id) === String(categoryId)) ? categoryId : "";
 
     async function saveProduct() {
         const product = {
@@ -100,8 +98,6 @@ function ProductForm({ item, onClose }) {
                     name="price"
                     type="number"
                     min="0"
-                    max="99999999.99"
-                    step="0.01"
                     value={price}
                     onChange={(event) => setPrice(event.target.value)}
                     required
